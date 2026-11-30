@@ -98,7 +98,9 @@ Son reescrituras grandes (más de 3.000 líneas). Reglas para conflictos:
   `valuation_rate` del Item. Filtro por ubicación en `get_items` (`filter_items_by_shelf_location`).
   Pruebas nuestras en `test_stock_reconciliation.py`.
 - `stock/utils.py` → `scan_barcode`: si el texto no es un código de barras, busca por `Item.name`
-  (código de producto) antes de rendirse.
+  (código de producto) antes de rendirse. El resultado pasa por `authorised()` (permiso sobre ese
+  Item), igual que las demás búsquedas. Va en el core porque `scan_barcode` también se llama directo
+  desde Python, donde un override de `cm_app` no aplica.
 - `buying/utils.py`: funciones `get_sales_tax_rate` y `update_buying_price_list_rate`.
 - Item / Item Barcode: `in_filter`, `search_fields` sin `customer_code`; `item.js` con protección si
   falta `prices_html`. `Reporte "Cantidades y Precios"`.

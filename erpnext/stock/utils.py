@@ -796,7 +796,7 @@ def scan_barcode(search_value: str, ctx: dict | str | None = None) -> BarcodeSca
 	)
 	if item_data:
 		set_cache(item_data)
-		return item_data
+		return authorised(item_data)
 	# ----------------------------------------------------------------
  
 	# search serial no
