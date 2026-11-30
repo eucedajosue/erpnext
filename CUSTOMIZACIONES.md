@@ -97,6 +97,12 @@ Son reescrituras grandes (más de 3.000 líneas). Reglas para conflictos:
   (`run_on_changed_items`, condicionado a `self._action == "submit"`). Valuación toma primero el
   `valuation_rate` del Item. Filtro por ubicación en `get_items` (`filter_items_by_shelf_location`).
   Pruebas nuestras en `test_stock_reconciliation.py`.
+  El respaldo de valuación usa `_get_stock_balance` (upstream renombró `get_stock_balance` y el
+  merge no lo marcó como conflicto: daba `NameError` al guardar).
+- `stock_reconciliation.js`: botón "Remove Items without Difference", filtro por ubicación en
+  "Get Items" y, al traer el saldo, `item_valuation_rate || rate`. Esa línea va **dentro** del
+  `if (!keep_rate)` de upstream. Ojo: `get_stock_balance_for` no devuelve `item_valuation_rate`,
+  así que hoy siempre usa `rate`.
 - `stock/utils.py` → `scan_barcode`: si el texto no es un código de barras, busca por `Item.name`
   (código de producto) antes de rendirse. El resultado pasa por `authorised()` (permiso sobre ese
   Item), igual que las demás búsquedas. Va en el core porque `scan_barcode` también se llama directo
