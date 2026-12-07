@@ -49,6 +49,11 @@ Son reescrituras grandes (más de 3.000 líneas). Reglas para conflictos:
   `warehouse` (`(!warehouse || i.warehouse === warehouse)`). No volver a `i.price_list_rate === flt(rate)`.
 - **`pos_controller.js` → `on_cart_update`**: el desestructurado de `item` incluye
   `warehouse` (upstream) **y** `has_serial_no`, `has_batch_no` (nuestros).
+- **`pos_payment.js` → `on_numpad_clicked`**: el botón «Exacto» y los atajos de monto dejan una
+  semilla en `_numpad_seed_value` (nuestro) que el teclado numérico usa en la siguiente pulsación.
+  La precisión sale **siempre** de `get_payment_precision()` (upstream, depende de la moneda), también
+  al calcular la semilla: si se mezcla con `frappe.sys_defaults.currency_precision`, el monto se
+  multiplica mal en monedas sin decimales.
 - `group_same_items` (campo de POS Profile) controla si un ítem repetido suma cantidad o crea fila.
 - `point-of-sale.bundle.js`: el orden de los imports importa (`pos_controller` antes de `pos_item_selector`).
 
