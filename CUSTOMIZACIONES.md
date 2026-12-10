@@ -86,6 +86,11 @@ Son reescrituras grandes (más de 3.000 líneas). Reglas para conflictos:
   `get_credit_limit` (nuestro) e `is_sales_order_credit_check_bypassed` (upstream).
   `custom_saldo_anterior` (campo de moneda). Se permite el pago en facturas POS
   (`depends_on` ya no excluye `is_pos` en los campos de pago).
+  El POS (`pos_item_cart.js`, `get_customer_balance`) lo llena al elegir el cliente, pero **ya no es la
+  única fuente**: cm_app lo recalcula en el servidor al guardar cualquier borrador
+  (`cm_app.handlers.sales_invoice.set_saldo_anterior`), porque al duplicar una factura o crearla
+  desde el formulario quedaba en 0 o con el saldo de otra factura y el «Saldo nuevo total» impreso salía mal.
+  Una factura emitida conserva su valor.
 - `accounts_controller.py` (**riesgo alto, afecta saldos**):
   1. Se quitó la condición `self.doctype == "Sales Invoice" and self.is_pos` en dos lugares
      (≈ línea 806 y ≈ 2902).
