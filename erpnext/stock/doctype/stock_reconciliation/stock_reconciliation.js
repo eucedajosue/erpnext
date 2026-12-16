@@ -167,6 +167,7 @@ frappe.ui.form.on("Stock Reconciliation", {
 			function (data) {
 				frappe.call({
 					method: "erpnext.stock.doctype.stock_reconciliation.stock_reconciliation.get_items",
+					type: "QUERY",
 					args: {
 						warehouse: data.warehouse,
 						shelf_location: data.shelf_location,
@@ -249,6 +250,7 @@ frappe.ui.form.on("Stock Reconciliation", {
 		if (d.item_code && d.warehouse) {
 			frappe.call({
 				method: "erpnext.stock.doctype.stock_reconciliation.stock_reconciliation.get_stock_balance_for",
+				type: "QUERY",
 				args: {
 					item_code: d.item_code,
 					warehouse: d.warehouse,
