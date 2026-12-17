@@ -54,6 +54,10 @@ Son reescrituras grandes (más de 3.000 líneas). Reglas para conflictos:
   La precisión sale **siempre** de `get_payment_precision()` (upstream, depende de la moneda), también
   al calcular la semilla: si se mezcla con `frappe.sys_defaults.currency_precision`, el monto se
   multiplica mal en monedas sin decimales.
+- **`pos_controller.js` → `toggle_recent_order_list`**: el texto del botón «Pedidos recientes» va
+  protegido con `this.page.btn_secondary?.length` (en móvil pasa al menú).
+- **`pos_controller.js` → `submit_invoice`**: la impresión automática es `print_receipt(true)`; el
+  `true` le indica a cm_app que no se pulsó el botón.
 - `group_same_items` (campo de POS Profile) controla si un ítem repetido suma cantidad o crea fila.
 - `point-of-sale.bundle.js`: el orden de los imports importa (`pos_controller` antes de `pos_item_selector`).
 
